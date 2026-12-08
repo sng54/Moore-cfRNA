@@ -4,6 +4,42 @@ Template repository for the BME 6120 Project 4 agentic AI session.
 
 **Homework assignment (due Dec 8, 2026):** [docs/homework-before-session-2.md](docs/homework-before-session-2.md)
 
+## Moore et al. cfRNA reproduction
+
+The submission notebook is [`moore_cfRNA_final.ipynb`](moore_cfRNA_final.ipynb).
+[`moore_figure3_step1.ipynb`](moore_figure3_step1.ipynb) remains the working notebook.
+The final notebook reproduces the raw-count QC, Figure 2b normalization, CEDAR 29-gene
+discovery, Figures 3a and 3b, and the liver-enriched BCC score extension.
+
+### Reproduce from a fresh Codespace
+
+1. Create a Codespace from this repository and open `moore_cfRNA_final.ipynb`.
+   The Codespace installs the pinned Python dependencies in [`requirements.txt`](requirements.txt).
+   If running outside the configured dev container, install them with:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+2. Install R and the R packages required by the authors' normalization, discovery, and
+   deconvolution scripts:
+
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y r-base
+   Rscript -e 'install.packages("BiocManager", repos="https://cloud.r-project.org"); BiocManager::install("edgeR", ask=FALSE, update=FALSE); install.packages("e1071", repos="https://cloud.r-project.org")'
+   ```
+
+3. In VS Code, select the Python 3.12 notebook kernel and run the notebook from the top.
+   The initial setup cell checks for `edgeR` and `e1071` and downloads the HPA v22
+   `Tissue_RNA_Atlas.csv.gz` file if it is missing.
+
+The notebook fetches `pdac_genecount.csv.gz`, `pdac_meta.csv`, `updated_intrinsic.csv`,
+and the authors' R scripts from
+[`ohsu-cedar-comp-hub/2024_ngolab_cfRNA`](https://github.com/ohsu-cedar-comp-hub/2024_ngolab_cfRNA)
+at pinned revision `ea83463`. No GSE245535 biopsy data are used in the final submission.
+Generated figures and the complete 131-gene table are saved under `results/`.
+
 Opening a GitHub Codespace from this repo builds the dev container defined in
 [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json), so every student gets the
 same environment:
@@ -24,5 +60,5 @@ itself: you cannot push to it.
 
 ## Status
 
-Draft. The dev container was test-built on Nov 16, 2026, and all four agent CLIs installed.
-`requirements.txt` was added on Nov 18 and test-installed on Python 3.12. Still to add: R.
+The Python environment is defined by `requirements.txt`; the R dependencies for the Moore
+reproduction are installed separately using the commands above.
