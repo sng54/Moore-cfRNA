@@ -1,10 +1,6 @@
-# Agentic AI session TA
+# BME 6120 Moore et al. cfRNA project
 
-Template repository for the BME 6120 Project 4 agentic AI session.
-
-**Homework assignment (due Dec 8, 2026):** [docs/homework-before-session-2.md](docs/homework-before-session-2.md)
-
-## Moore et al. cfRNA reproduction
+## Submission notebook and reproduction
 
 The submission notebook is [`moore_cfRNA_final.ipynb`](moore_cfRNA_final.ipynb).
 [`moore_figure3_step1.ipynb`](moore_figure3_step1.ipynb) remains the working notebook.
@@ -31,14 +27,20 @@ discovery, Figures 3a and 3b, and the liver-enriched BCC score extension.
    ```
 
 3. In VS Code, select the Python 3.12 notebook kernel and run the notebook from the top.
-   The initial setup cell checks for `edgeR` and `e1071` and downloads the HPA v22
-   `Tissue_RNA_Atlas.csv.gz` file if it is missing.
+   The initial setup cell checks for `BiocManager`, `edgeR`, and `e1071` and downloads
+   the HPA v22 `Tissue_RNA_Atlas.csv.gz` file if it is missing.
 
 The notebook fetches `pdac_genecount.csv.gz`, `pdac_meta.csv`, `updated_intrinsic.csv`,
 and the authors' R scripts from
 [`ohsu-cedar-comp-hub/2024_ngolab_cfRNA`](https://github.com/ohsu-cedar-comp-hub/2024_ngolab_cfRNA)
 at pinned revision `ea83463`. No GSE245535 biopsy data are used in the final submission.
 Generated figures and the complete 131-gene table are saved under `results/`.
+
+## Original assignment and repository documentation
+
+Template repository for the BME 6120 Project 4 agentic AI session.
+
+**Homework assignment (due Dec 8, 2026):** [docs/homework-before-session-2.md](docs/homework-before-session-2.md)
 
 Opening a GitHub Codespace from this repo builds the dev container defined in
 [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json), so every student gets the
